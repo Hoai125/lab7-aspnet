@@ -17,8 +17,12 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Restore va Publish project
-        run: dotnet publish -c Release -o ./publish
+      - name: Tao project mau neu chua co va Publish
+        run: |
+          if ! ls *.csproj 1> /dev/null 2>&1; then
+            dotnet new web --name Lab7AspNet --output .
+          fi
+          dotnet publish -c Release -o ./publish
 
       - name: Day thu muc publish len Somee qua FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
